@@ -1,57 +1,11 @@
-# MediSecure Authentication System
+# FirstContact authentication prototype
 
-## Overview
-A secure, healthcare-grade authentication system built with Node.js, Express, and MongoDB. It features robust JWT-based authentication, strict JSON response formatting, and comprehensive security hardening.
+This repository contains the standalone account and session flow. The [larger FirstContact project](https://github.com/AYUSHPALLAV1/FIRSTCONTACT--COMPLETE-MEDICAL-SOLUTION) adds optional AI modules. This prototype is for synthetic data only.
 
-## Features
-- **Secure Authentication**: JWT-based stateless authentication.
-- **Role-Based Access Control (RBAC)**: Support for Patient, Doctor, Nurse, and Admin roles.
-- **Security Hardening**:
-  - `helmet` for secure HTTP headers.
-  - `xss-clean` for cross-site scripting protection.
-  - `express-mongo-sanitize` to prevent NoSQL injection.
-  - `hpp` for HTTP parameter pollution protection.
-  - `express-rate-limit` for rate limiting.
-  - `cors` enabled.
-- **Standardized Responses**: Strict JSON format for success and error responses.
+## Local setup
 
-## Tech Stack
-- **Backend**: Node.js, Express.js
-- **Database**: MongoDB + Mongoose
-- **Auth**: JSON Web Tokens (JWT), bcrypt
-- **Frontend**: HTML5, CSS3 (Pastel Healthcare Theme), Vanilla JS
+Use Node 22 and MongoDB 7. From the project root run `npm ci` and copy .env.example to .env. Set MONGO_URI to a local development database such as mongodb://127.0.0.1:27017/firstcontact_dev, set PORT to 5000 and generate a private JWT_SECRET locally. Keep the file out of Git.
 
-## API Endpoints
+Start MongoDB and run `node server.js`. Open http://127.0.0.1:5000/ to register a test patient and log in. The browser requests the profile from /api/auth/me using a short-lived bearer token. Self-registration never grants elevated roles.
 
-### Auth
-- `POST /api/auth/register` - Register a new user
-- `POST /api/auth/login` - Login user and get token
-- `GET /api/auth/me` - Get current user profile (Protected)
-
-### System
-- `GET /api/health` - Check system status
-
-## Setup
-1. Install dependencies: `npm install`
-2. Set up `.env` file (copy from `.env.example`).
-3. Run server: `node server.js`
-4. Open `index.html` in browser.
-
-## Response Format
-**Success:**
-```json
-{
-  "success": true,
-  "message": "Operation successful",
-  "data": { ... }
-}
-```
-
-**Error:**
-```json
-{
-  "success": false,
-  "message": "Error description",
-  "errors": ["Detailed error 1"]
-}
-```
+With a disposable database only, run `node scripts/check-auth.cjs` in another terminal. It creates a synthetic account and verifies sign-in, profile access, unauthenticated rejection and page delivery.
